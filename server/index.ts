@@ -333,6 +333,10 @@ app.post('/api/reset', async (c) => {
   return c.json({ ok: true });
 });
 
-const port = Number(process.env.API_PORT || 3001);
-console.log(`Circly API server listening on http://localhost:${port}`);
-serve({ fetch: app.fetch, port });
+export { app };
+
+if (!process.env.VERCEL) {
+  const port = Number(process.env.API_PORT || 3001);
+  console.log(`Circly API server listening on http://localhost:${port}`);
+  serve({ fetch: app.fetch, port });
+}
